@@ -1,0 +1,34 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+264,sensor_vote_majority_i32,utility,general_helpers,products/families/utility/general_helpers/0264_sensor_vote_majority_i32,1,1,2,true,medium,utility subfamily name rule; inspect contract
+270,sensor_fault_isolate3_i32,utility,general_helpers,products/families/utility/general_helpers/0270_sensor_fault_isolate3_i32,1,1,2,true,medium,utility subfamily name rule; inspect contract
+305,adc_code_to_mv_i32,utility,general_helpers,products/families/utility/general_helpers/0305_adc_code_to_mv_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+316,dac_ramp_step_u32,utility,general_helpers,products/families/utility/general_helpers/0316_dac_ramp_step_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+441,peak_hold_i32,utility,general_helpers,products/families/utility/general_helpers/0441_peak_hold_i32,1,1,2,true,medium,utility subfamily name rule; inspect contract
+442,peak_decay_i32,utility,general_helpers,products/families/utility/general_helpers/0442_peak_decay_i32,1,1,2,true,medium,utility subfamily name rule; inspect contract
+765,battery_soc_linear_q,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/0765_battery_soc_linear_q,1,1,1,true,high,explicit operation-name cross-domain review
+771,ntc_beta_temperature_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/0771_ntc_beta_temperature_q,1,1,2,true,medium,fixed-point cross-domain name rule; inspect contract
+1419,imu_axis_swap_i32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1419_imu_axis_swap_i32,1,1,2,false,high,explicit operation-name cross-domain review
+1420,imu_axis_sign_flip_i32,utility,general_helpers,products/families/utility/general_helpers/1420_imu_axis_sign_flip_i32,1,1,2,false,medium,utility subfamily name rule; inspect contract
+1481,halfbridge_deadtime_u32,utility,general_helpers,products/families/utility/general_helpers/1481_halfbridge_deadtime_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1501,soc_coulomb_count_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/1501_soc_coulomb_count_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+1549,sensor_excitation_comp_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/1549_sensor_excitation_comp_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+2556,sensor_hold_last_valid_i32,utility,general_helpers,products/families/utility/general_helpers/2556_sensor_hold_last_valid_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2745,bldc_hall_validate_u32,utility,general_helpers,products/families/utility/general_helpers/2745_bldc_hall_validate_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3224,rssi_minhold_i32,utility,general_helpers,products/families/utility/general_helpers/3224_rssi_minhold_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3225,rssi_maxhold_i32,utility,general_helpers,products/families/utility/general_helpers/3225_rssi_maxhold_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3783,pressure_altitude_hint_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3783_pressure_altitude_hint_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3786,humidity_abs_hint_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3786_humidity_abs_hint_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3801,ntc_resistance_from_adc_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3801_ntc_resistance_from_adc_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3805,ntc_lookup_temp_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3805_ntc_lookup_temp_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3806,ntc_lookup_adc_u32,utility,general_helpers,products/families/utility/general_helpers/3806_ntc_lookup_adc_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3813,ntc_supply_comp_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3813_ntc_supply_comp_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3815,ntc_parallel_resistor_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3815_ntc_parallel_resistor_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3816,ntc_table_validate_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3816_ntc_table_validate_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3818,ntc_table_inverse_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3818_ntc_table_inverse_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3831,bridge_resistance_delta_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3831_bridge_resistance_delta_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3832,bridge_balance_error_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3832_bridge_balance_error_q,1,1,1,false,medium,fixed-point cross-domain name rule; inspect contract
+3863,tof_temp_comp_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3863_tof_temp_comp_q,0,0,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3864,tof_speed_sound_q,fixed_point,q_format_and_numeric,products/families/fixed_point/q_format_and_numeric/3864_tof_speed_sound_q,1,1,0,false,medium,fixed-point cross-domain name rule; inspect contract
+3915,optenc_direction_i32,utility,general_helpers,products/families/utility/general_helpers/3915_optenc_direction_i32,0,0,0,false,medium,utility subfamily name rule; inspect contract
+3921,hall_state_validate_u32,utility,general_helpers,products/families/utility/general_helpers/3921_hall_state_validate_u32,0,0,0,false,medium,utility subfamily name rule; inspect contract
+3923,hall_transition_validate_u32,utility,general_helpers,products/families/utility/general_helpers/3923_hall_transition_validate_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
