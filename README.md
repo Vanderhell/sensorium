@@ -1,34 +1,37 @@
+<p align="center"><img src="assets/banner.svg" alt="Sensorium — Sensor, calibration and physical measurement conversions"></p>
+
 # Sensorium
 
-**Collection II status: imported for review; not release-ready.**
+**Sensor, calibration and physical measurement conversions.**
 
-Sensor calibration and physical measurement conversions.
+> **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
-This standalone project tree was generated from the PrimitiveCore candidate
-catalog. It contains 33 candidate package directories. The
-package sources and their original tests/hardware records are preserved in
-`modules/`; staged C sources are in `src/`, public headers in `include/`, and
-imported test executables are registered with CTest. `catalog/modules.csv`
-records the source path and assignment evidence for every candidate.
+## At a glance
 
-Initial artifact counts: 30 candidates with headers,
-30 with C sources, 25 with
-C test sources, and 8 with an existing ESP32-S3
-result record. Imported hardware reports are historical evidence, not a new
-run on this project build. 28 malformed generated source include lines
-were repaired in the staged copies to point at that module's matching public
-header; original packages under `modules/` retain provenance. No algorithm was
-changed by this staging script.
+- Public callable names inventoried: **31** ([API reference](docs/API_REFERENCE.md)).
+- Candidate packages: **33** (`catalog/modules.csv`). Candidate count is not public API count.
+- Root CTest source files: **32**; direct-call inventory **26 root / 26 module-test / 5 not located**.
+- C99 static library with public headers under `include/`.
+- License: Apache-2.0; copyright notice: Vanderhell.
 
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON
+cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-The imported package tests are initial smoke/boundary tests. This project still
-requires independent audit, direct-API coverage review, differential/property
-tests, compiler/sanitizer validation, documentation review, and current device
-validation before a release claim.
+See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family guide](docs/FAMILY_GUIDE.md), [Architecture and integration](docs/ARCHITECTURE.md), [Performance](docs/PERFORMANCE.md), and [Audit](docs/AUDIT.md).
+
+## Embedded validation
+
+COM36 ESP32-S3 project marker `SENSORIUM_ALL32_PASS`: 32 compiled root-test programs passed in the recorded run. This is not per-API hardware coverage. Per-API cycles and isolated library memory are not measured.
+
+## Suggested repository topics
+
+`c99`, `embedded`, `no-os`, `primitivecore`, `vanderhell`, `sensorium`
+
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

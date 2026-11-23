@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_sensor_excitation_comp_q.h"
 #include <inttypes.h>
 #include <stdint.h>

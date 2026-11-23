@@ -1,5 +1,6 @@
 #include "peak_decay_i32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <limits.h>
 
 int main(void)

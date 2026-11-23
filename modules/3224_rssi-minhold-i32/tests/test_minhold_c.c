@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_rssi_minhold_i32.h"
 
 #include <assert.h>
