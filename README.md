@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Sensorium — Sensor, calibration and physical measurement conversions"></p>
+<p align="center"><img src="assets/banner.svg" alt="Sensorium"></p>
 
 # Sensorium
 
-**Sensor, calibration and physical measurement conversions.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
