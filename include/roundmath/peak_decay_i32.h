@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_PEAK_DECAY_I32_H
-#define PRIMITIVECORE_PEAK_DECAY_I32_H
+#ifndef SENSORIUM_PEAK_DECAY_I32_H
+#define SENSORIUM_PEAK_DECAY_I32_H
 #include <stdbool.h>
 #include <stdint.h>
 
