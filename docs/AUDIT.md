@@ -10,7 +10,7 @@ Current status: **PARTIAL ? product/API migration and host integration pass; com
 - Installed `find_package(Sensorium)` consumer, `add_subdirectory()` consumer, direct selected-source strict C99 quick start, and whole-archive static link passed. `nm` found 31 exported external symbols; all are `sensorium_` prefixed.
 - NTC Beta uses C99 libm (`log`, `ceil`, `floor`) and floating-point rounding; exact results near quantization ties may vary by C math library.
 - GCC/Clang sanitizer execution is NOT RUN: GCC sanitizer runtime archives are absent; WSL invocation is denied; ClangCL sanitizer configuration could not link in this Windows CRT environment.
-- GitHub Actions for the current productized commit: pending push/result.
+- Exact-commit GitHub Actions run `45840768809` for `b438d7ee49324508dd19a63deeb49670ecaeb682`: all eight jobs concluded failure with empty step lists. Remote validation did not execute; status **NOT RUN**. [Workflow](https://github.com/Vanderhell/sensorium/actions/runs/45840768809).
 - Hardware inventory found no connected device previously authorized for this migration; no board was modified. ESP32-S3: **HW NOT VERIFIED**. Cycles, isolated flash/RAM, and stack: **NOT MEASURED**.
 
 No release-readiness claim is made until sanitizer/remote CI and a full contract-by-contract independent oracle audit are completed.

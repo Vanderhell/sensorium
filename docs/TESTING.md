@@ -18,7 +18,7 @@ ctest --test-dir build-release -C Release --output-on-failure
 - ClangCL 19.1.5: Debug 64/64 PASS; Release 64/64 PASS.
 - Standalone Clang GNU-style Windows driver: NOT RUN; the installed Windows link environment lacks required CRT import libraries. ClangCL completed both configurations.
 - ASan/UBSan: NOT RUN locally. This WinLibs GCC installation does not provide `libasan`/`libubsan`; WSL access was denied. ClangCL ASan configuration could not link against the installed Windows runtime.
-- Remote GitHub Actions: NOT YET VERIFIED for the current pushed commit.
+- GitHub Actions on commit `b438d7ee49324508dd19a63deeb49670ecaeb682`: run `45840768809` failed in all eight jobs before any step executed (`steps: []`). No remote build/test was executed; mark remote CI **NOT RUN**, not test failure/PASS. [Workflow](https://github.com/Vanderhell/sensorium/actions/runs/45840768809).
 - ESP32-S3: **HW NOT VERIFIED**; no currently connected board is authorized for this run.
 
 Each matrix entry runs 64 CTest checks: 33 operation test programs, including `direct_api_coverage.c` calling all 31 public APIs, 30 independently compiled public C headers, and one C++ aggregate-header/link check. Test compatibility preincludes undefine `NDEBUG`, so existing `assert` checks remain active in Release. The direct call inventory is not a claim of exhaustive oracle quality for every API. Original root headers and module artifacts remain preserved under `tests/`; module-only tests are not all registered.
