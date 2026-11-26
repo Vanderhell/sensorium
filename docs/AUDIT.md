@@ -1,17 +1,16 @@
-# Sensorium Audit register
+# Sensorium audit status
 
-## Scope and current evidence
+Current status: **PARTIAL ? product/API migration and host integration pass; complete mathematical review, sanitizers, remote Actions and hardware gates remain open.**
 
-- Project scope: Sensor, calibration and physical measurement conversions.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 31.
-- Candidate package assignments: 33; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 32.
-- Direct-call scan: 26 root-test source, 26 preserved module-test source, 5 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Inventory: 31 public callable functions, 30 self-contained headers and 30 production translation units. The two coulomb-count operations share one implementation file.
+- Direct coverage: 31/31 APIs are called in enabled `tests/direct_api_coverage.c`; 32 original operation tests remain preserved and registered. The full suite is 64/64 per tested configuration.
+- GCC 16.1.0 Debug/Release, MSVC 19.42.34444 Debug/Release, and ClangCL 19.1.5 Debug/Release each passed 64/64. All public headers compile independently as C; the aggregate header compiles and links from C++.
+- The 31 implementation bodies match the preserved original bodies after reversing only namespace/type/constant renames. No production mathematical algorithm was modified and no production defect was confirmed in this pass.
+- Before moving artifacts, hash comparison confirmed the archived module snapshot is byte-identical (121 files), the public include snapshot contains the original 92 files, catalog snapshot matches (2 files), and original root test snapshot contains 32 files.
+- Installed `find_package(Sensorium)` consumer, `add_subdirectory()` consumer, direct selected-source strict C99 quick start, and whole-archive static link passed. `nm` found 31 exported external symbols; all are `sensorium_` prefixed.
+- NTC Beta uses C99 libm (`log`, `ceil`, `floor`) and floating-point rounding; exact results near quantization ties may vary by C math library.
+- GCC/Clang sanitizer execution is NOT RUN: GCC sanitizer runtime archives are absent; WSL invocation is denied; ClangCL sanitizer configuration could not link in this Windows CRT environment.
+- GitHub Actions for the current productized commit: pending push/result.
+- Hardware inventory found no connected device previously authorized for this migration; no board was modified. ESP32-S3: **HW NOT VERIFIED**. Cycles, isolated flash/RAM, and stack: **NOT MEASURED**.
 
-## Remaining audit work
-
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 5 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+No release-readiness claim is made until sanitizer/remote CI and a full contract-by-contract independent oracle audit are completed.

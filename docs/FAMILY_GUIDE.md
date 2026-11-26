@@ -1,16 +1,12 @@
-# Sensorium Family Guide
+# Functional guide
 
-Project focus: Sensor, calibration and physical measurement conversions.
+Sensorium organizes sensor and measurement primitives into six cohesive groups:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **ADC/DAC and analog front ends:** ADC-code scaling, DAC ramp limiting, bridge calculations, parallel resistance, dead-time conversion, and NTC divider compensation.
+- **Thermistor calibration:** Beta-model temperature conversion, monotone lookup tables, table inversion/validation, resistance recovery and ADC-code interpolation.
+- **Environmental estimates:** absolute humidity, pressure altitude and dry-air sound speed estimates. Their approximation domains are documented per API.
+- **Motion and motor feedback:** IMU axis swap/sign transform and Hall code/transition validation.
+- **Signal and fault state:** peak hold/decay, RSSI min/max hold, last-valid-value state, three-sensor fault isolation and majority voting.
+- **Battery state:** linear voltage-to-SOC estimate and caller-owned coulomb-count state.
 
-## Catalog families
-
-- `bit_operations_and_coding`: 1 candidate package(s).
-- `general_helpers`: 16 candidate package(s).
-- `q_format_and_numeric`: 15 candidate package(s).
-- `vectors_shapes_and_intersections`: 1 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+All public symbols use the `sensorium_` namespace. See the [API reference](API_REFERENCE.md) for input domains, integer scales, rounding and failure behavior.

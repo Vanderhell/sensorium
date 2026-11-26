@@ -1,34 +1,26 @@
-# Sensorium Testing
+# Testing
 
-## Reproduce the strict C99 host checks
+## Local commands
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DSENSORIUM_BUILD_TESTS=ON -DSENSORIUM_STRICT_WARNINGS=ON
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build-release -DSENSORIUM_BUILD_TESTS=ON -DSENSORIUM_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --config Release
 ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+## Results for the current source revision
 
-- GCC 16.1.0 Debug/Release: PASS (64 / 64 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (64 / 64 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 32.
-- Direct-call inventory: 26/31 names occur in root CTest source files; 26 have a direct call in preserved module test sources; 5 have no located direct call.
+- GCC 16.1.0: Debug 64/64 PASS; Release 64/64 PASS.
+- MSVC 19.42.34444: Debug 64/64 PASS; Release 64/64 PASS.
+- ClangCL 19.1.5: Debug 64/64 PASS; Release 64/64 PASS.
+- Standalone Clang GNU-style Windows driver: NOT RUN; the installed Windows link environment lacks required CRT import libraries. ClangCL completed both configurations.
+- ASan/UBSan: NOT RUN locally. This WinLibs GCC installation does not provide `libasan`/`libubsan`; WSL access was denied. ClangCL ASan configuration could not link against the installed Windows runtime.
+- Remote GitHub Actions: NOT YET VERIFIED for the current pushed commit.
+- ESP32-S3: **HW NOT VERIFIED**; no currently connected board is authorized for this run.
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+Each matrix entry runs 64 CTest checks: 33 operation test programs, including `direct_api_coverage.c` calling all 31 public APIs, 30 independently compiled public C headers, and one C++ aggregate-header/link check. Test compatibility preincludes undefine `NDEBUG`, so existing `assert` checks remain active in Release. The direct call inventory is not a claim of exhaustive oracle quality for every API. Original root headers and module artifacts remain preserved under `tests/`; module-only tests are not all registered.
 
-## ESP32-S3 evidence
-
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
-
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `SENSORIUM_ALL32_PASS` — 32 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+Local integration checks also passed: installed `find_package(Sensorium)`, `add_subdirectory()`, C++ header/link integration, the C99 quick-start example, and whole-archive symbol inspection. The exact result is documented in `docs/AUDIT.md` after final checks.

@@ -1,10 +1,5 @@
-# Sensorium Performance and memory
+# Performance and memory
 
-## Measured project-level evidence
+No current-revision per-API ESP32-S3 cycles, latency distribution, isolated flash, static RAM or stack measurement is available. These metrics are **NOT MEASURED**. Historical whole-firmware sizes and project-suite markers are not library-only measurements.
 
-- ESP32-S3 project marker: `SENSORIUM_ALL32_PASS`; project test firmware binary: 348944 bytes.
-- Static RAM reported by the toolchain: 22200 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
-
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+Production functions operate on caller-provided values, fixed-size state and tables. Calibration lookup cost depends on table length; table interpolation uses bounded binary search. Hold/filter operations have constant work. No performance guarantee is made without target measurements.
