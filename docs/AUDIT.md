@@ -1,6 +1,6 @@
 # Sensorium audit status
 
-Current status: **PARTIAL ? product/API migration and host integration pass; complete mathematical review, sanitizers, remote Actions and hardware gates remain open.**
+Current status: **PARTIAL — product/API migration and host integration pass; complete mathematical review, sanitizers, remote Actions and hardware gates remain open.**
 
 - Inventory: 31 public callable functions, 30 self-contained headers and 30 production translation units. The two coulomb-count operations share one implementation file.
 - Direct coverage: 31/31 APIs are called in enabled `tests/direct_api_coverage.c`; 32 original operation tests remain preserved and registered. The full suite is 64/64 per tested configuration.
@@ -14,3 +14,9 @@ Current status: **PARTIAL ? product/API migration and host integration pass; com
 - Hardware inventory found no connected device previously authorized for this migration; no board was modified. ESP32-S3: **HW NOT VERIFIED**. Cycles, isolated flash/RAM, and stack: **NOT MEASURED**.
 
 No release-readiness claim is made until sanitizer/remote CI and a full contract-by-contract independent oracle audit are completed.
+
+## Current targeted differential result — 2026-11-30
+
+- `sensorium_adc_code_to_mv_i32` now has an additional enabled direct differential test. It checks all supported widths, boundary vectors, 100,000 deterministic cases and failure preservation. The reference uses binary search over candidate millivolt results and exact product comparisons instead of the implementation's quotient/remainder calculation. GCC 16.1.0 strict C99 full Debug and Release suites each passed **65/65** tests.
+- The new ADC test and implementation also passed targeted Clang 22.1.8 undefined-behavior trap instrumentation. This is not a full library sanitizer run. No production defect was found and production code was unchanged.
+- ASan, full-library UBSan, Clang/MSVC full matrix, remote Actions, and current ESP32-S3 validation were not performed for this test addition.

@@ -11,6 +11,8 @@ bool sensorium_adc_code_to_mv_i32(uint32_t code, uint32_t full_scale_mv, uint8_t
 ```
 Converts an unsigned ADC code to millivolts over `[0, full_scale_mv]`. `bits` is 1..32 and `code` must fit the corresponding N-bit range. Scales linearly to full scale using nearest-even rounding. Null output, invalid width/code or an unrepresentable signed result fails without writing.
 
+**Test coverage:** `tests/adc_code_to_mv_differential.c` checks all widths 1..32, representative endpoints and midpoint codes, 100,000 fixed-seed inputs against an exact binary-search quotient oracle, invalid widths/ranges, and output preservation.
+
 ### `sensorium_dac_ramp_step_u32`
 
 ```c

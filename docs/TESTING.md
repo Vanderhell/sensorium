@@ -13,6 +13,8 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Results for the current source revision
 
+- GCC 16.1.0 strict C99, Debug and Release: **65/65 CTest PASS** in each configuration after adding the ADC conversion differential test.
+- Clang 22.1.8: the ADC differential test plus production implementation passed targeted `-fsanitize=undefined -fsanitize-trap=all` instrumentation with the GNU Windows target. This is limited to that test and implementation; it is not a full-library UBSan runtime result. The MSVC-target Clang driver could not link because the Windows CRT import libraries are unavailable.
 - GCC 16.1.0: Debug 64/64 PASS; Release 64/64 PASS.
 - MSVC 19.42.34444: Debug 64/64 PASS; Release 64/64 PASS.
 - ClangCL 19.1.5: Debug 64/64 PASS; Release 64/64 PASS.
