@@ -13,6 +13,16 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Results for the current source revision
 
+- GCC 16.1.0 strict C99, Debug and Release: **66/66 CTest PASS** in each configuration after adding the ADC and bridge arithmetic differential tests.
+- Clang 22.1.8: ADC and bridge differential tests plus their three production units passed targeted `-fsanitize=undefined -fsanitize-trap=all` instrumentation with the GNU Windows target. This checks only these selected paths; it is not a full-library UBSan runtime result. The MSVC-target Clang driver could not link because Windows CRT import libraries are unavailable.
+- ASan: **NOT RUN**. Full-library UBSan and full Clang/MSVC matrices were not rerun for this revision.
+
+## Previous full compiler matrix
+
+- GCC 16.1.0: Debug 64/64 PASS; Release 64/64 PASS.
+- MSVC 19.42.34444: Debug 64/64 PASS; Release 64/64 PASS.
+- ClangCL 19.1.5: Debug 64/64 PASS; Release 64/64 PASS.
+- These results are for the preceding source revision, before the two additional differential tests below.
 - GCC 16.1.0 strict C99, Debug and Release: **65/65 CTest PASS** in each configuration after adding the ADC conversion differential test.
 - Clang 22.1.8: the ADC differential test plus production implementation passed targeted `-fsanitize=undefined -fsanitize-trap=all` instrumentation with the GNU Windows target. This is limited to that test and implementation; it is not a full-library UBSan runtime result. The MSVC-target Clang driver could not link because the Windows CRT import libraries are unavailable.
 - GCC 16.1.0: Debug 64/64 PASS; Release 64/64 PASS.

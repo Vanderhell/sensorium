@@ -15,8 +15,11 @@ Current status: **PARTIAL — product/API migration and host integration pass; c
 
 No release-readiness claim is made until sanitizer/remote CI and a full contract-by-contract independent oracle audit are completed.
 
-## Current targeted differential result — 2026-11-30
+## Current targeted differential results - 2026-11-30
 
 - `sensorium_adc_code_to_mv_i32` now has an additional enabled direct differential test. It checks all supported widths, boundary vectors, 100,000 deterministic cases and failure preservation. The reference uses binary search over candidate millivolt results and exact product comparisons instead of the implementation's quotient/remainder calculation. GCC 16.1.0 strict C99 full Debug and Release suites each passed **65/65** tests.
 - The new ADC test and implementation also passed targeted Clang 22.1.8 undefined-behavior trap instrumentation. This is not a full library sanitizer run. No production defect was found and production code was unchanged.
 - ASan, full-library UBSan, Clang/MSVC full matrix, remote Actions, and current ESP32-S3 validation were not performed for this test addition.
+- `sensorium_bridge_balance_error_q` and `sensorium_bridge_resistance_delta_q` now have a separate exact differential test. It checks 1,296 selected positive bridge tuples, 112 strain-gauge boundaries, 100,000 deterministic cases per API, signed rounding, overflow rejection, null/invalid inputs and output preservation. The independent references use binary search and exact integer distance checks rather than production division/remainder logic. The GCC 16.1.0 strict C99 full Debug and Release suites each passed **66/66** tests.
+- Targeted Clang 22.1.8 undefined-behavior trap instrumentation passed for the new bridge tests and both implementations. This is path-limited instrumentation, not a full sanitizer run. No production defect was reproduced; production algorithms remain unchanged.
+- Current-revision ASan, full-library UBSan, Clang/MSVC full matrices, remote Actions and hardware remain unverified/not run.

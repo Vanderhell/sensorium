@@ -34,12 +34,16 @@ bool sensorium_bridge_balance_error_q(uint16_t r1_ohm, uint16_t r2_ohm, uint16_t
 ```
 Computes the normalized bridge output `R2/(R1+R2) - R3/(R3+R4)` as signed Q16.16. Each 16-bit arm resistance must be nonzero. Rounding is nearest-even. Null output or invalid/unsupported result fails without writing.
 
+**Test coverage:** `tests/bridge_arithmetic_differential.c` exhausts selected resistance boundary tuples and checks 100,000 fixed-seed tuples against an exact binary-search quotient reference, including invalid-input and output-preservation cases.
+
 ### `sensorium_bridge_resistance_delta_q`
 
 ```c
 bool sensorium_bridge_resistance_delta_q(uint16_t nominal_resistance_ohm, uint32_t gauge_factor_q16_16, int16_t strain_microstrain, int32_t *delta_resistance_milliohm);
 ```
 Uses the strain-gauge relation `deltaR_milliohm = Rnom_ohm * GF_Q16.16 * strain_microstrain / 65,536,000`. Nominal resistance and gauge factor must be positive; strain is signed `int16_t`. Rounds nearest-even; returns false without writing when the output does not fit `int32_t`.
+
+**Test coverage:** `tests/bridge_arithmetic_differential.c` checks signed extreme strain, maximum nominal/gauge values, overflow rejection, output preservation and 100,000 fixed-seed full-width tuples against an exact binary-search quotient reference.
 
 ### `sensorium_parallel_resistance_u32`
 
