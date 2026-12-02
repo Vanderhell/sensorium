@@ -6,7 +6,7 @@ Public headers live under `include/sensorium/`; implementation is separated into
 
 The NTC Beta model uses standard C99 math functions. CMake links `m` transitively on non-MSVC platforms because the static archive contains that operation; MSVC supplies the functions through its C runtime. Other production operations require no external library.
 
-Historical headers, original test programs, module snapshots and catalogs remain under `tests/` for migration and audit; they are excluded from the installed headers and production target.
+Only the headers under `include/sensorium/` are installed as the public interface. Test sources are kept under `tests/` and are excluded from the production library target.
 
 ## Integration
 
