@@ -2,6 +2,17 @@
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"FAIL %s:%d: %s\n",__FILE__,__LINE__,#x); return 1; } } while (0)
+
+static uint32_t next_u32(uint32_t *state)
+{
+ uint32_t value=*state; value^=value<<13; value^=value>>17; value^=value<<5; *state=value; return value;
+}
+static uint32_t parallel_reference(uint32_t a,uint32_t b)
+{
+ uint64_t n=(uint64_t)a*b, d=(uint64_t)a+b, q=n/d, r=n%d;
+ if(r>d-r || (r==d-r && (q&1u)!=0u)) ++q;
+ return (uint32_t)q;
+}
 int main(void){
  uint32_t u=0; int32_t s=0,vec[3]={1,-2,3},outv[3]={0,0,0}; uint8_t ix=0;
  CHECK(sensorium_adc_code_to_mv_i32(128u,3300u,8u,&s));
@@ -33,5 +44,28 @@ int main(void){
  CHECK(sensorium_sensor_vote_majority_i32(4,4,8,&s));
  {sensorium_soc_coulomb_state st={0,0,0}; CHECK(sensorium_soc_coulomb_init(&st,50u*65536u,1000u)); CHECK(sensorium_soc_coulomb_step(&st,0,1u));}
  CHECK(sensorium_tof_speed_sound_q(2000,&u));
+ {
+  uint32_t state=UINT32_C(0x3815A91), i, out=77u;
+  CHECK(sensorium_parallel_resistance_u32(0u,UINT32_MAX,&out) && out==0u);
+  CHECK(sensorium_parallel_resistance_u32(UINT32_MAX,UINT32_MAX,&out) && out==UINT32_C(2147483648));
+  CHECK(!sensorium_parallel_resistance_u32(1u,1u,NULL));
+  for(i=0u;i<100000u;++i){
+   uint32_t a=next_u32(&state), b=next_u32(&state);
+   CHECK(sensorium_parallel_resistance_u32(a,b,&out));
+   CHECK(out==parallel_reference(a,b));
+  }
+  out=77u;
+  CHECK(sensorium_tof_speed_sound_q(-4000,&out) && out==307000u);
+  CHECK(sensorium_tof_speed_sound_q(8500,&out) && out==382000u);
+  for(i=0u;i<=12500u;++i){
+   int32_t temperature=(int32_t)i-4000;
+   const uint32_t expected=(uint32_t)(INT64_C(331000)+(int64_t)temperature*6);
+   CHECK(sensorium_tof_speed_sound_q(temperature,&out) && out==expected);
+  }
+  out=77u;
+  CHECK(!sensorium_tof_speed_sound_q(-4001,&out) && out==77u);
+  CHECK(!sensorium_tof_speed_sound_q(8501,&out) && out==77u);
+  CHECK(!sensorium_tof_speed_sound_q(0,NULL));
+ }
  return 0;
 }
