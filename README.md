@@ -39,15 +39,7 @@ For CMake integration, link `Sensorium::Sensorium` from `add_subdirectory()` or 
 
 ## Validation status
 
-Local GCC 16.1, MSVC 19.42, and ClangCL 19.1.5 Debug/Release matrices each pass 64/64 CTest checks. This does not yet constitute a complete independent mathematical audit. Remote CI for the current revision, sanitizers, and hardware verification remain pending. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
