@@ -12,6 +12,7 @@ int main(void)
     out = 77;
     if (sensorium_halfbridge_deadtime_u32(UINT32_MAX, UINT32_MAX, &out) || out != 77) return 5;
     if (sensorium_halfbridge_deadtime_u32(1, 1, 0)) return 6;
+#ifndef ESP_PLATFORM
     {
         uint32_t deadtime_ns, timer_hz, expected, actual;
         unsigned int valid;
@@ -23,6 +24,7 @@ int main(void)
             if (valid && actual != expected) return 8;
         }
     }
+#endif
     puts("PASS: deadtime conversion edges");
     return 0;
 }

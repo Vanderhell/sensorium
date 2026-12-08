@@ -5,10 +5,12 @@
 int main(void)
 {
     sensorium_soc_coulomb_state s;
+#ifndef ESP_PLATFORM
     unsigned int reset;
     int32_t current;
     uint32_t initial_soc, capacity, dt, expected_soc;
     long long expected_rem;
+#endif
 
     if (!sensorium_soc_coulomb_init(&s, UINT32_C(50) << 16, 1000)) return 1;
     if (s.soc_q16_percent != (UINT32_C(50) << 16) || s.remainder != 0) return 2;
@@ -32,6 +34,7 @@ int main(void)
     s.remainder = INT64_C(3600000000);
     if (sensorium_soc_coulomb_step(&s, 0, 0)) return 21;
     if (sensorium_soc_coulomb_step(0, 0, 0)) return 22;
+#ifndef ESP_PLATFORM
     while (scanf("%u %u %u %d %u %u %lld", &reset, &initial_soc,
                  &capacity, &current, &dt, &expected_soc, &expected_rem) == 7) {
         if (reset && !sensorium_soc_coulomb_init(&s, initial_soc, capacity)) return 17;
@@ -40,6 +43,7 @@ int main(void)
             s.remainder != (int64_t)expected_rem)
             return 19;
     }
+#endif
     puts("PASS: coulomb state boundaries and oracle vectors");
     return 0;
 }
