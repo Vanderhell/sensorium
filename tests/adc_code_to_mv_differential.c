@@ -1,7 +1,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "sensorium/sensorium_adc_code_to_mv_i32.h"
+#include <sensorium/sensorium_adc_code_to_mv_i32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

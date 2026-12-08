@@ -1,4 +1,4 @@
-#include "pc_hall_transition_validate_u32.h"
+#include <sensorium/sensorium_hall_transition_validate_u32.h>
 
 static const uint32_t cycle[6] = { 1u, 5u, 4u, 6u, 2u, 3u };
 
@@ -29,12 +29,12 @@ int main(void)
     uint32_t a, b, i;
     for (a = 0u; a < 16u; ++a)
         for (b = 0u; b < 16u; ++b)
-            if (pc_hall_transition_validate_u32(a, b) != (expected(a, b) != 0))
+            if (sensorium_hall_transition_validate_u32(a, b) != (expected(a, b) != 0))
                 return 1;
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         a = next_u32();
         b = next_u32();
-        if (pc_hall_transition_validate_u32(a, b) != (expected(a, b) != 0))
+        if (sensorium_hall_transition_validate_u32(a, b) != (expected(a, b) != 0))
             return 2;
     }
     return 0;

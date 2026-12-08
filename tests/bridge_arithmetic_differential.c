@@ -2,8 +2,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "sensorium/sensorium_bridge_balance_error_q.h"
-#include "sensorium/sensorium_bridge_resistance_delta_q.h"
+#include <sensorium/sensorium_bridge_balance_error_q.h>
+#include <sensorium/sensorium_bridge_resistance_delta_q.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

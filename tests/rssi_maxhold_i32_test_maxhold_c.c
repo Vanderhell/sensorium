@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "pc_rssi_maxhold_i32.h"
+#include <sensorium/sensorium_rssi_maxhold_i32.h>
 
 #include <assert.h>
 #include <limits.h>
@@ -33,12 +33,12 @@ static int compare_i32(const void *lhs, const void *rhs)
 int main(void)
 {
     int32_t maximum = 70;
-    assert(pc_rssi_maxhold_i32(80, &maximum) && maximum == 80);
-    assert(pc_rssi_maxhold_i32(75, &maximum) && maximum == 80);
-    assert(pc_rssi_maxhold_i32(80, &maximum) && maximum == 80);
-    assert(pc_rssi_maxhold_i32(INT32_MAX, &maximum) && maximum == INT32_MAX);
-    assert(pc_rssi_maxhold_i32(INT32_MIN, &maximum) && maximum == INT32_MAX);
-    assert(!pc_rssi_maxhold_i32(0, NULL));
+    assert(sensorium_rssi_maxhold_i32(80, &maximum) && maximum == 80);
+    assert(sensorium_rssi_maxhold_i32(75, &maximum) && maximum == 80);
+    assert(sensorium_rssi_maxhold_i32(80, &maximum) && maximum == 80);
+    assert(sensorium_rssi_maxhold_i32(INT32_MAX, &maximum) && maximum == INT32_MAX);
+    assert(sensorium_rssi_maxhold_i32(INT32_MIN, &maximum) && maximum == INT32_MAX);
+    assert(!sensorium_rssi_maxhold_i32(0, NULL));
     {
         int a, b;
         for (a = -128; a <= 127; ++a) {
@@ -46,7 +46,7 @@ int main(void)
                 int32_t actual = (int32_t)a;
                 int32_t pair[2] = {(int32_t)a, (int32_t)b};
                 qsort(pair, 2, sizeof pair[0], compare_i32);
-                assert(pc_rssi_maxhold_i32((int32_t)b, &actual));
+                assert(sensorium_rssi_maxhold_i32((int32_t)b, &actual));
                 assert(actual == pair[1]);
             }
         }
@@ -60,7 +60,7 @@ int main(void)
             int32_t pair[2] = {expected, sample};
             qsort(pair, 2, sizeof pair[0], compare_i32);
             expected = pair[1];
-            assert(pc_rssi_maxhold_i32(sample, &actual));
+            assert(sensorium_rssi_maxhold_i32(sample, &actual));
             assert(actual == expected);
         }
     }
